@@ -1,0 +1,138 @@
+{
+    "rooms": {
+        "NAV": {
+            "phase": "ban",
+            "current_team": "A",
+            "turn_number": 1,
+            "banned_chars": [],
+            "team_a_picks": [],
+            "team_b_picks": [],
+            "active": false,
+            "pick_sequence_index": 0,
+            "picks_this_turn": 0,
+            "ready": {
+                "A": false,
+                "B": false
+            },
+            "timer": 60,
+            "last_tick": 1766876949.3448179,
+            "created_by": "Nav",
+            "auth": {
+                "team_a": {
+                    "id": "1212",
+                    "pass": "12",
+                    "name": "PHONE"
+                },
+                "team_b": {
+                    "id": "1213",
+                    "pass": "12",
+                    "name": "PC"
+                },
+                "spectator": {
+                    "id": "819"
+                }
+            }
+        },
+        "nav": {
+            "phase": "ban",
+            "current_team": "A",
+            "turn_number": 1,
+            "banned_chars": [],
+            "team_a_picks": [],
+            "team_b_picks": [],
+            "active": false,
+            "pick_sequence_index": 0,
+            "picks_this_turn": 0,
+            "ready": {
+                "A": false,
+                "B": false
+            },
+            "timer": 60,
+            "last_tick": 1766875755.2401955,
+            "created_by": "Nav",
+            "auth": {
+                "team_a": {
+                    "id": "1111",
+                    "pass": "11",
+                    "name": "nav"
+                },
+                "team_b": {
+                    "id": "2222",
+                    "pass": "22",
+                    "name": "ban"
+                },
+                "spectator": {
+                    "id": "536"
+                }
+            }
+        },
+        "TEST": {
+            "phase": "ban",
+            "current_team": "A",
+            "turn_number": 1,
+            "banned_chars": [],
+            "team_a_picks": [],
+            "team_b_picks": [],
+            "active": false,
+            "pick_sequence_index": 0,
+            "picks_this_turn": 0,
+            "ready": {
+                "A": false,
+                "B": false
+            },
+            "timer": 60,
+            "last_tick": 1766876335.2873492,
+            "created_by": "Nav",
+            "auth": {
+                "team_a": {
+                    "id": "1111",
+                    "pass": "11",
+                    "name": "BAN"
+                },
+                "team_b": {
+                    "id": "2222",
+                    "pass": "22",
+                    "name": "GAY"
+                },
+                "spectator": {
+                    "id": "114"
+                }
+            }
+        },
+        "ss": {
+            "phase": "ban",
+            "current_team": "A",
+            "turn_number": 1,
+            "banned_chars": [],
+            "team_a_picks": [],
+            "team_b_picks": [],
+            "active": false,
+            "pick_sequence_index": 0,
+            "picks_this_turn": 0,
+            "ready": {
+                "A": false,
+                "B": false
+            },
+            "timer": 60,
+            "last_tick": 1766876990.8995576,
+            "created_by": "Nav",
+            "auth": {
+                "team_a": {
+                    "id": "1212",
+                    "pass": "12",
+                    "name": "phone"
+                },
+                "team_b": {
+                    "id": "1213",
+                    "pass": "12",
+                    "name": "pc"
+                },
+                "spectator": {
+                    "id": "296"
+                }
+            }
+        }
+    },
+    "history": [],
+    "admins": {}
+}

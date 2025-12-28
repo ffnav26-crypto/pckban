@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Draft Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .join-box { background: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #333; margin-top: 20px; }
+        .tab-buttons { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { flex: 1; padding: 10px; background: #333; border: none; color: white; cursor: pointer; border-radius: 5px; }
+        .tab-btn.active { background: #ff8c00; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="position: absolute; top: 20px; right: 20px;">
+            <a href="/admin" style="color: #666; text-decoration: none; font-size: 0.8rem;">Admin</a>
+        </div>
+        <div class="lobby">
+            <h1>🔥 Free Fire Draft</h1>
+            
+            <div class="join-box">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="showTab('team')">Team Join</button>
+                    <button class="tab-btn" onclick="showTab('spectator')">Spectator Join</button>
+                </div>
+
+                <div id="teamTab">
+                    <input type="text" id="userId" placeholder="Team ID" style="text-align: center; font-size: 1.2rem; padding: 15px; width: 100%; margin-bottom: 10px; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px;">
+                    <input type="password" id="userPass" placeholder="Team Password" style="text-align: center; font-size: 1.2rem; padding: 15px; width: 100%; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px;">
+                    <button onclick="joinDraft('team')" class="start-btn" style="width: 100%; margin-top: 20px;">Join as Team</button>
+                </div>
+
+                <div id="spectatorTab" class="hidden">
+                    <input type="text" id="specId" placeholder="Spectator ID" style="text-align: center; font-size: 1.2rem; padding: 15px; width: 100%; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px;">
+                    <button onclick="joinDraft('spectator')" class="start-btn" style="width: 100%; margin-top: 20px;">Watch Draft</button>
+                </div>
+            </div>
+            
+            <p id="errorMsg" style="color: #ff3864; margin-top: 15px;"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+
+        function showTab(type) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (type === 'team') {
+                document.getElementById('teamTab').classList.remove('hidden');
+                document.getElementById('spectatorTab').classList.add('hidden');
+                document.querySelector('[onclick="showTab(\'team\')"]').classList.add('active');
+            } else {
+                document.getElementById('teamTab').classList.add('hidden');
+                document.getElementById('spectatorTab').classList.remove('hidden');
+                document.querySelector('[onclick="showTab(\'spectator\')"]').classList.add('active');
+            }
+        }
+
+        function joinDraft(type) {
+            const id = type === 'team' ? document.getElementById('userId').value : document.getElementById('specId').value;
+            const pass = type === 'team' ? document.getElementById('userPass').value : "spec";
+            if(!id) return;
+            socket.emit('join_room', { room_id: id, password: pass });
+        }
+
+        socket.on('join_success', (data) => {
+            localStorage.setItem('draftRole', data.role);
+            localStorage.setItem('draftPassword', data.role === 'spectator' ? 'spec' : document.getElementById('userPass').value);
+            localStorage.setItem('enteredId', data.role === 'spectator' ? document.getElementById('specId').value : document.getElementById('userId').value);
+            window.location.href = `/draft/${data.room_id}`;
+        });
+
+        socket.on('error', (data) => {
+            document.getElementById('errorMsg').textContent = data.message;
+        });
+    </script>
+</body>
+</html>

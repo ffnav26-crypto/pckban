@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sub-Admin Management - Free Fire Draft</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .manage-container { max-width: 900px; margin: 30px auto; padding: 20px; background: #1a1a1a; border-radius: 10px; border: 1px solid #333; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header a { color: #ff8c00; text-decoration: none; }
+        .add-section { background: #2a2a2a; padding: 20px; border-radius: 5px; border: 1px solid #444; margin-bottom: 30px; }
+        .add-section h3 { margin-top: 0; color: #ff8c00; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #333; border: 1px solid #444; color: white; border-radius: 4px; box-sizing: border-box; }
+        .admin-card { background: #2a2a2a; padding: 20px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #444; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+        .admin-info { }
+        .admin-info div { margin: 8px 0; color: #ccc; }
+        .admin-id { color: #ff8c00; font-weight: bold; font-size: 18px; }
+        .admin-pass { color: #999; font-size: 14px; }
+        .admin-drafts { color: #4a9; font-weight: bold; }
+        .delete-btn { background: #c33; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        .delete-btn:hover { background: #a22; }
+        .no-admins { text-align: center; color: #666; padding: 40px; }
+    </style>
+</head>
+<body>
+    <div class="manage-container">
+        <div class="header">
+            <h1>👥 Sub-Admin Management</h1>
+            <a href="/admin">← Back to Admin Panel</a>
+        </div>
+
+        <div class="add-section">
+            <h3>Add New Sub-Admin</h3>
+            <input type="text" id="subId" placeholder="New Admin ID">
+            <input type="password" id="subPass" placeholder="New Admin Password">
+            <button onclick="createSubAdmin()" class="start-btn" style="width: 100%; margin-top: 10px;">Add Sub-Admin</button>
+        </div>
+
+        <h3 style="color: #ff8c00; margin-top: 30px;">Active Sub-Admins</h3>
+        <div id="adminList">Loading...</div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+
+        function createSubAdmin() {
+            const sid = document.getElementById('subId').value;
+            const spass = document.getElementById('subPass').value;
+            if(sid && spass) {
+                socket.emit('create_sub_admin', { id: sid, pass: spass });
+                document.getElementById('subId').value = '';
+                document.getElementById('subPass').value = '';
+            }
+        }
+
+        function deleteSubAdmin(id) {
+            if(confirm(`Delete sub-admin "${id}"?`)) {
+                socket.emit('delete_sub_admin', { id: id });
+            }
+        }
+
+        socket.on('admin_list', (admins) => {
+            const list = document.getElementById('adminList');
+            if(Object.keys(admins).length === 0) {
+                list.innerHTML = '<div class="no-admins">No sub-admins created yet.</div>';
+            } else {
+                list.innerHTML = Object.entries(admins).map(([id, data]) => `
+                    <div class="admin-card">
+                        <div class="admin-info">
+                            <div class="admin-id">ID: ${id}</div>
+                            <div class="admin-pass">Password: ${data.pass}</div>
+                            <div class="admin-drafts">📊 Drafts Made: ${data.drafts || 0}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteSubAdmin('${id}')">Delete Admin</button>
+                    </div>
+                `).join('');
+            }
+        });
+
+        socket.emit('get_admins');
+    </script>
+</body>
+</html>
